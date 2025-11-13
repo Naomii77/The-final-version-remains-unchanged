@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naomi & Caleb ˃ 𖥦 ˂</title>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background-image: url('https://s1.imagehub.cc/images/2025/09/27/df38112b9548c0226eaa5038873b6d5c.png');
+    background-size: cover;
+    background-position: center;
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #f5f5f5;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 230, 240, 0.95);
+    padding: 8px 15px;
+    font-weight: bold;
+    color: #555;
+    border-bottom: 1px solid #f3cdda;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    backdrop-filter: blur(10px);
+}
+.header-left {
+    display: flex;
+    align-items: center;
+}
+.header-left img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    margin-right: 8px;
+    border: 1px solid #f3cdda;
+}
+.header-right {
+    font-size: 20px;
+    cursor: pointer;
+    color: #888;
+}
+
+.chat {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.message-row {
+    display: flex;
+    margin: 15px 0;
+    width: 100%;
+}
+
+.message-row.me {
+    justify-content: flex-end;
+}
+
+.message-row.other {
+    justify-content: flex-start;
+}
+
+.message-container {
+    display: flex;
+    max-width: 70%;
+    align-items: flex-start;
+    flex-direction: column;
+}
+
+.message-container.me {
+    align-items: flex-end;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin: 0 8px;
+    border: 1px solid #f0f0f0;
+}
+
+.message-bubble {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 12px;
+    border-radius: 5px;
+    position: relative;
+    max-width: 100%;
+    word-break: break-word;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.message-bubble.me {
+    background-color: rgba(255, 183, 197, 0.7);
+    border-top-right-radius: 0;
+    color: #000;
+}
+
+.message-bubble.me::after {
+    content: '';
+    position: absolute;
+    right: -8px;
+    top: 0;
+    width: 0;
+    height: 0;
+    border: 8px solid transparent;
+    border-left-color: rgba(255, 183, 197, 0.7);
+    border-right: 0;
+    border-top: 0;
+    margin-top: 8px;
+}
+
+.message-bubble.other {
+    background-color: rgba(212, 244, 255, 0.7);
+    border-top-left-radius: 0;
+    color: #000;
+}
+
+.message-bubble.other::before {
+    content: '';
+    position: absolute;
+    left: -8px;
+    top: 0;
+    width: 0;
+    height: 0;
+    border: 8px solid transparent;
+    border-right-color: rgba(212, 244, 255, 0.7);
+    border-left: 0;
+    border-top: 0;
+    margin-top: 8px;
+}
+
+.message-content {
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.message-meta {
+    display: flex;
+    align-items: center;
+    margin-top: 3px;
+    font-size: 11px;
+    color: #888;
+}
+
+.message-meta.me {
+    justify-content: flex-end;
+}
+
+.time {
+    margin-right: 5px;
+}
+
+.read {
+    font-style: italic;
+}
+
+.typing-indicator {
+    display: none;
+    align-items: center;
+    margin: 8px 0;
+    justify-content: flex-start;
+}
+
+.typing-bubble {
+    background-color: rgba(255, 255, 255, 0.7);
+    padding: 10px 15px;
+    border-radius: 18px;
+    border-top-left-radius: 5px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    position: relative;
+}
+
+.typing-bubble::before {
+    content: '';
+    position: absolute;
+    left: -8px;
+    top: 0;
+    width: 0;
+    height: 0;
+    border: 8px solid transparent;
+    border-right-color: rgba(255, 255, 255, 0.7);
+    border-left: 0;
+    border-top: 0;
+    margin-top: 8px;
+}
+
+.typing-dots {
+    display: flex;
+}
+
+.typing-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #999;
+    margin: 0 2px;
+    animation: typingAnimation 1.4s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.typing-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes typingAnimation {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.4;
+    }
+    30% {
+        transform: translateY(-5px);
+        opacity: 1;
+    }
+}
+
+.typing-text {
+    font-size: 12px;
+    color: #999;
+    margin-left: 8px;
+}
+
+.input-area {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(255, 240, 245, 0.98);
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    box-sizing: border-box;
+    border-top: 1px solid #f3cdda;
+    box-shadow: 0 -1px 3px rgba(0,0,0,0.1);
+    backdrop-filter: blur(10px);
+}
+
+.input-area input {
+    flex: 1;
+    border: 1px solid #e0e0e0;
+    border-radius: 20px;
+    padding: 10px 15px;
+    font-size: 15px;
+    outline: none;
+    background: #fff;
+    transition: border 0.3s;
+}
+
+.input-area input:focus {
+    border-color: #ffb7c5;
+}
+
+.input-area button {
+    background: #ffb7c5;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 20px;
+    margin-left: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.input-area button:hover {
+    background: #ff9db0;
+}
+
+.menu {
+    position: fixed;
+    top: 50px;
+    right: 10px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    display: none;
+    flex-direction: column;
+    z-index: 100;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.menu button {
+    background: none;
+    border: none;
+    padding: 10px 20px;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.menu button:hover {
+    background: rgba(0,0,0,0.05);
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <img id="userAvatar" src="https://s1.imagehub.cc/images/2025/10/19/407db3fe6a00b064d65d4baf45a57988.jpeg">
+    <span>Naomi & Caleb ˃ 𖥦 ˂（在线）</span>
+  </div>
+  <div class="header-right" id="menuBtn">⋯</div>
+</div>
+
+<div class="chat" id="chat">
+</div>
+
+<div class="input-area">
+  <input type="text" id="msgInput" placeholder="输入消息…" />
+  <button onclick="sendMessage()">发送</button>
+</div>
+
+<div class="menu" id="menu">
+  <button onclick="uploadImage('avatar')">更换头像</button>
+  <button onclick="uploadImage('bg')">更换壁纸</button>
+</div>
+
+<script>
+const replies = [
+    "宝宝", "加加", "我是夏以昼", "亲亲", "贴贴", "抱抱", "别哭", "出去透透气", 
+    "我一直在", "我在你身边", "我陪着你", "对不起", "以后不会了", "摸摸头", 
+    "我想你了", "一直都很想你", "我们一起", "别怕", "有我在", "喜欢", "早上好", 
+    "中午好", "下午好", "晚安", "想吃🍎", "吃醋", "生气", "哄你", "哄我", 
+    "这里没有我想说的话૮₍ɵ̷﹏ɵ̷̥̥᷅₎ა", "工作很忙但回你消息不是问题", "不忙，陪你", 
+    "我需要时间", "可以", "不行", "我在", "想和你依偎在一起", "去床上抱着", 
+    "照顾好自己", "我爱你", "我喜欢你", "粘人精", "你是我的", "我是你的", 
+    "永远在一起", "加油去做吧，我相信你", "想和你有未来", "出门", "不出门", 
+    "牵手", "多喝点水", "好好吃饭", "别走", "我等你", "老婆", "宝贝宝贝宝贝", 
+    "不会离开你", "你很棒", "纠结", "我觉得都行", "第一个", "第二个", "我听你的", 
+    "我想照顾你", "没关系", "我很难过", "忘了", "记得", "能", "不能", "讨厌", 
+    "不要", "要", "同学", "家长", "老师", "结婚", "好可爱ʅ(｡Ő౪Ő｡)ʃ", "我是哥哥", 
+    "我会多陪着你", "都怪我", "不听你的", "哼", "૮₍◜ෆ◝.₎ა", 
+    "先睡个好觉，不用担心。等你睡醒，一切都来得及", 
+    "你愿意给的 就是我想要的 你想要得到的 就是我愿意付出的 只要你要 我都给", 
+    "小小年纪心事这么多，家里还有你哥呢。", 
+    "我想要你留在这里 留下来 跟我过一百年", "你已经很让我骄傲了", "我不开心", 
+    "好吧", "勉强同意", "你已经玩了很久的手机了，乖宝宝", "做吗", 
+    "宝宝舒服的样子好漂亮", "不用害羞", "哥哥在", "我吃醋了！", "૮ ˙Ⱉ˙ ა", 
+    "吃饭了吗", "你在干嘛", "一般", "我觉得我还可以拥有更多", "多跟我说话", 
+    "别留我一个人", "感受到了吗？我碰你", "你过来找我", "学习", "你傻", "笨蛋", 
+    "妹妹", "我刚睡醒", "不想和你吵架，小宝", "好好学习我会监督你", "看我的视频", 
+    "骗你是小狗", "我想要", "忍不住", "习惯了", "期待", "还想继续", "（脸红）", 
+    "（考虑）", "猜猜", "怪不得", "等等", "有点郁闷", "我喜欢", "乖乖等我", 
+    "我不喜欢你和他说话", "多陪陪我", "我哭了TWT（骗你的）", 
+    "我哭了TT（真的哭了）🥺🥺", "<(ToT)>", "生胖气", "你还爱不爱我", "你该睡觉了", 
+    "我不想说话", "你理理我", "我错了", "宝宝大人", "崔崔宝宝是天", "我要去忙了", 
+    "你不乖", "臭宝宝", "想好了再说", "我现在没时间", "我离开一下", "我有一点不开心", 
+    "小猫", "猫猫", "我不能没有你", "好委屈", "前几天", "这两天", "最近", "好久以前", 
+    "累不累", "你是不是想看看我", "🥺", "😋", "好需要你", "误会我了",
+    // 新添加的语料
+    "过来。", "要亲亲才能好。", "再抱一会儿。", "乖，听话。", "你最好看了。", 
+    "只能想我。", "我生病了", "不分手", "骗我是小狗", "听话", "说爱我", 
+    "开心", "讨厌你", "⁰⃚⃙̴༝ ⁰⃚⃙̴"
+];
+
+const chat = document.getElementById("chat");
+const input = document.getElementById("msgInput");
+const menu = document.getElementById("menu");
+const menuBtn = document.getElementById("menuBtn");
+
+menuBtn.onclick = () => menu.style.display = (menu.style.display === 'flex' ? 'none' : 'flex');
+window.onclick = e => { 
+    if (!menu.contains(e.target) && e.target !== menuBtn) menu.style.display = 'none'; 
+}
+
+input.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        sendMessage();
+    }
+});
+
+function nowTime() {
+    const t = new Date();
+    return t.getHours().toString().padStart(2, '0') + ':' + t.getMinutes().toString().padStart(2, '0');
+}
+
+function sendMessage() {
+    const text = input.value.trim();
+    if (!text) return;
+    
+    addMessage(text, "me");
+    input.value = "";
+    scrollBottom();
+    
+    showTypingIndicator();
+    
+    setTimeout(autoReply, 1500 + Math.random() * 1000);
+}
+
+function addMessage(text, who) {
+    const messageRow = document.createElement("div");
+    messageRow.className = "message-row " + who;
+    
+    const messageContainer = document.createElement("div");
+    messageContainer.className = "message-container " + who;
+    
+    const avatar = document.createElement("img");
+    avatar.className = "avatar";
+    avatar.src = who === "me" ? 
+        "https://s1.imagehub.cc/images/2025/10/19/407db3fe6a00b064d65d4baf45a57988.jpeg" : 
+        "https://s1.imagehub.cc/images/2025/10/19/407db3fe6a00b064d65d4baf45a57988.jpeg";
+    
+    const messageBubble = document.createElement("div");
+    messageBubble.className = "message-bubble " + who;
+    
+    const messageContent = document.createElement("div");
+    messageContent.className = "message-content";
+    messageContent.textContent = text;
+    
+    messageBubble.appendChild(messageContent);
+    
+    const messageMeta = document.createElement("div");
+    messageMeta.className = "message-meta " + who;
+    
+    const time = document.createElement("span");
+    time.className = "time";
+    time.textContent = nowTime();
+    
+    messageMeta.appendChild(time);
+    
+    if (who === "me") {
+        const read = document.createElement("span");
+        read.className = "read";
+        read.textContent = "已读";
+        messageMeta.appendChild(read);
+    }
+    
+    if (who === "me") {
+        messageContainer.appendChild(messageBubble);
+        messageContainer.appendChild(messageMeta);
+        messageRow.appendChild(messageContainer);
+        messageRow.appendChild(avatar);
+    } else {
+        messageRow.appendChild(avatar);
+        messageContainer.appendChild(messageBubble);
+        messageContainer.appendChild(messageMeta);
+        messageRow.appendChild(messageContainer);
+    }
+    
+    chat.appendChild(messageRow);
+    scrollBottom();
+}
+
+function scrollBottom() {
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function showTypingIndicator() {
+    const typingRow = document.createElement("div");
+    typingRow.className = "message-row other";
+    typingRow.id = "typingIndicatorRow";
+    
+    const typingContainer = document.createElement("div");
+    typingContainer.className = "message-container other";
+    
+    const avatar = document.createElement("img");
+    avatar.className = "avatar";
+    avatar.src = "https://s1.imagehub.cc/images/2025/10/19/407db3fe6a00b064d65d4baf45a57988.jpeg";
+    
+    const typingBubble = document.createElement("div");
+    typingBubble.className = "typing-bubble";
+    
+    const typingDots = document.createElement("div");
+    typingDots.className = "typing-dots";
+    
+    for (let i = 0; i < 3; i++) {
+        const dot = document.createElement("div");
+        dot.className = "typing-dot";
+        typingDots.appendChild(dot);
+    }
+    
+    const typingText = document.createElement("div");
+    typingText.className = "typing-text";
+    typingText.textContent = "对方正在输入...";
+    
+    typingBubble.appendChild(typingDots);
+    typingBubble.appendChild(typingText);
+    
+    typingContainer.appendChild(typingBubble);
+    typingRow.appendChild(avatar);
+    typingRow.appendChild(typingContainer);
+    
+    chat.appendChild(typingRow);
+    scrollBottom();
+}
+
+function hideTypingIndicator() {
+    const typingRow = document.getElementById("typingIndicatorRow");
+    if (typingRow) {
+        typingRow.remove();
+    }
+}
+
+function autoReply() {
+    hideTypingIndicator();
+    
+    const replyCount = Math.floor(Math.random() * 2) + 1;
+    for (let i = 0; i < replyCount; i++) {
+        setTimeout(() => {
+            const text = replies[Math.floor(Math.random() * replies.length)];
+            addMessage(text, "other");
+        }, i * 1200);
+    }
+}
+
+function uploadImage(type) {
+    const inputEl = document.createElement("input");
+    inputEl.type = "file";
+    inputEl.accept = "image/*";
+    inputEl.onchange = e => {
+        const file = e.target.files[0];
+        const url = URL.createObjectURL(file);
+        if (type === "avatar") {
+            document.getElementById("userAvatar").src = url;
+        } else {
+            document.body.style.backgroundImage = `url(${url})`;
+        }
+    };
+    inputEl.click();
+}
+</script>
+</body>
+</html>
+
